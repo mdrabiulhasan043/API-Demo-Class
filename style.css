@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #eef2f6;
+    color: #1e293b;
+    padding-bottom: 40px;
+}
+
+/* সুন্দর হেডার ডিজাইন */
+header {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+header h1 {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+}
+
+/* কার্ডগুলো পাশাপাশি ও রেসপন্সিভভাবে সাজানোর জন্য CSS Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* প্রতিটি কার্ডের সুন্দর ডিজাইন */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* কার্ডের ওপর মাউস নিলে হালকা উপরে উঠবে */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #0f172a;
+    text-transform: capitalize;
+    line-height: 1.4;
+}
+
+.card p {
+    color: #475569;
+    font-size: 14px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* বাটনগুলোর ডিজাইন */
+.card-actions {
+    display: flex;
+    gap: 12px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 16px;
+}
+
+button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.edit-btn {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #2563eb;
+}
+
+.delete-btn {
+    background-color: #ef4444;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+}
