@@ -11,7 +11,7 @@ body {
     padding-bottom: 40px;
 }
 
-/* সুন্দর হেডার ডিজাইন */
+
 header {
     background: linear-gradient(135deg, #2563eb, #1d4ed8);
     color: white;
@@ -26,7 +26,7 @@ header h1 {
     letter-spacing: 0.5px;
 }
 
-/* কার্ডগুলো পাশাপাশি ও রেসপন্সিভভাবে সাজানোর জন্য CSS Grid */
+
 .grid-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -36,7 +36,6 @@ header h1 {
     padding: 0 20px;
 }
 
-/* প্রতিটি কার্ডের সুন্দর ডিজাইন */
 .card {
     background-color: #ffffff;
     border: 1px solid #cbd5e1;
@@ -49,7 +48,6 @@ header h1 {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* কার্ডের ওপর মাউস নিলে হালকা উপরে উঠবে */
 .card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -71,7 +69,6 @@ header h1 {
     line-height: 1.6;
 }
 
-/* বাটনগুলোর ডিজাইন */
 .card-actions {
     display: flex;
     gap: 12px;

@@ -1,7 +1,6 @@
 const API_URL = "https://jsonplaceholder.typicode.com/posts";
 const postsContainer = document.getElementById("posts-container");
 
-// ১. API থেকে সব পোস্ট আনা এবং দেখানো (Read)
 async function fetchPosts() {
     try {
         const response = await fetch(API_URL);
@@ -15,7 +14,6 @@ async function fetchPosts() {
     }
 }
 
-// ২. ডায়নামিকভাবে কার্ড তৈরি করা
 function createPostCard(post) {
     const card = document.createElement("div");
     card.classList.add("card");
@@ -35,20 +33,17 @@ function createPostCard(post) {
     postsContainer.appendChild(card);
 }
 
-// ৩. পোস্ট এডিট করার ফাংশন (Update - PUT Request)
 async function editPost(id) {
-    // নির্দিষ্ট কার্ডটি খুঁজে বের করা
+
     const card = document.querySelector(`.card[data-id="${id}"]`);
     const titleElement = card.querySelector(".post-title");
     const currentTitle = titleElement.innerText;
 
-    // ব্রাউজারে prompt() ওপেন করে নতুন টাইটেল চাওয়া
     const newTitle = prompt("নতুন টাইটেল লিখুন:", currentTitle);
 
-    // ইউজার যদি বাতিল (Cancel) না করে এবং খালি না রাখে
     if (newTitle !== null && newTitle.trim() !== "") {
         try {
-            // API-তে PUT রিকোয়েস্ট পাঠানো
+        
             const response = await fetch(`${API_URL}/${id}`, {
                 method: "PUT",
                 headers: {
@@ -60,7 +55,6 @@ async function editPost(id) {
                 })
             });
 
-            // API থেকে সফল রেসপন্স আসলে পেজ রিলোড ছাড়াই স্ক্রিনে টাইটেল আপডেট করা
             if (response.ok) {
                 titleElement.innerText = newTitle.trim();
             } else {
@@ -72,15 +66,13 @@ async function editPost(id) {
     }
 }
 
-// ৪. পোস্ট ডিলিট করার ফাংশন (Delete - DELETE Request)
 async function deletePost(id) {
     try {
-        // API-তে DELETE রিকোয়েস্ট পাঠানো
+    
         const response = await fetch(`${API_URL}/${id}`, {
             method: "DELETE"
         });
 
-        // API থেকে সফল রেসপন্স আসলে পেজ রিলোড ছাড়াই কার্ডটি DOM থেকে মুছে ফেলা
         if (response.ok) {
             const card = document.querySelector(`.card[data-id="${id}"]`);
             card.remove();
@@ -92,5 +84,4 @@ async function deletePost(id) {
     }
 }
 
-// পেজ লোড হলে পোস্টগুলো দেখাবে
 fetchPosts();
